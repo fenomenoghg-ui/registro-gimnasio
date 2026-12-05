@@ -1,0 +1,21 @@
+REGISTRO ENTRENOS — versión offline
+
+ARCHIVOS
+- index.html: aplicación y todas sus funciones actuales.
+- sw.js: permite cargar la aplicación sin conexión después de la primera visita online.
+- manifest.webmanifest e icon.svg: instalación como aplicación en Android.
+
+PUBLICACIÓN
+Sube los cuatro archivos a la raíz del repositorio de GitHub Pages, manteniendo exactamente sus nombres.
+La aplicación debe abrirse desde la dirección HTTPS de GitHub Pages; abrir index.html como archivo local no activa el modo PWA/offline.
+
+DATOS
+Los entrenamientos se guardan automáticamente en IndexedDB, dentro del almacenamiento del sitio en ese dispositivo/navegador. Borrar los datos del sitio o desinstalar/limpiar el navegador puede eliminarlos.
+Usa Exportar copia con regularidad y guarda el archivo JSON fuera del móvil. Para recuperar datos, pulsa Importar copia y selecciona el JSON.
+La importación combina fechas: si una fecha ya existe, la copia sustituye ese día; los demás días se conservan.
+
+IMPORTANTE
+La conexión con Google Sheets está desactivada en esta versión. Los entrenamientos que solo estén en Google Sheets no se cargarán automáticamente aquí; la hoja original no se modifica. La migración/sincronización podrá abordarse más adelante.
+
+NOTA DE DISEÑO
+Se mantiene el catálogo y la interfaz de la versión HTML definitiva. La fuente original se carga si hay conexión; sin ella se usa la fuente del sistema, sin afectar a las funciones.
