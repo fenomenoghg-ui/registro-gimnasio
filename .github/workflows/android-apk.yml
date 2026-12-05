@@ -1,1 +1,53 @@
+name: Crear APK Android
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Descomprimir proyecto
+        run: |
+          unzip REGISTRO_ENTRENOS_PROYECTO_APK.zip -d proyecto
+
+      - name: Instalar dependencias
+        working-directory: proyecto/registro_entrenos_apk
+        run: npm install
+
+      - name: Crear proyecto Android
+        working-directory: proyecto/registro_entrenos_apk
+        run: npx cap add android
+
+      - name: Preparar Android
+        working-directory: proyecto/registro_entrenos_apk
+        run: npx cap sync android
+
+      - name: Construir APK
+        working-directory: proyecto/registro_entrenos_apk/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: REGISTRO-ENTRENOS-APK
+          path: proyecto/registro_entrenos_apk/android/app/build/outputs/apk/debug/app-debug.apk
