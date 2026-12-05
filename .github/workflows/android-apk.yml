@@ -25,8 +25,7 @@ jobs:
           java-version: 21
 
       - name: Descomprimir proyecto
-        run: |
-          unzip REGISTRO_ENTRENOS_PROYECTO_APK.zip -d proyecto
+        run: unzip -o REGISTRO_ENTRENOS_PROYECTO_APK.zip -d proyecto
 
       - name: Instalar dependencias
         working-directory: proyecto/registro_entrenos_apk
@@ -35,6 +34,13 @@ jobs:
       - name: Crear proyecto Android
         working-directory: proyecto/registro_entrenos_apk
         run: npx cap add android
+
+      - name: Instalar puente nativo para copias de seguridad
+        working-directory: proyecto/registro_entrenos_apk
+        run: |
+          mkdir -p android/app/src/main/java/es/registroentrenos/app
+          cp native/BackupBridge.java android/app/src/main/java/es/registroentrenos/app/
+          cp native/MainActivity.java android/app/src/main/java/es/registroentrenos/app/
 
       - name: Preparar Android
         working-directory: proyecto/registro_entrenos_apk
@@ -49,5 +55,6 @@ jobs:
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
-          name: REGISTRO-ENTRENOS-APK
+          name: REGISTRO-ENTRENOS-APK-CORREGIDA
           path: proyecto/registro_entrenos_apk/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
